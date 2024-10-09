@@ -9,5 +9,5 @@ def setup_database():
                  (id INTEGER PRIMARY KEY, title TEXT, lyrics TEXT)''')
     conn.commit()
     conn.close()
-
+    print("Tables Created")
 setup_database()

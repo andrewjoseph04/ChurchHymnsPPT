@@ -90,28 +90,31 @@ def fetch_song(title):
 
 def create_ppt(selected_songs):
     prs = Presentation()
+
+    # Add the first blank slide
+    blank_slide_layout = prs.slide_layouts[6]
+    blank_slide = prs.slides.add_slide(blank_slide_layout)
+    blank_fill = blank_slide.background.fill
+    blank_fill.solid()
+    blank_fill.fore_color.rgb = RGBColor(255, 255, 255)
+
     for title in selected_songs:
+        if title == "none":
+            continue  # Skip "None" selections
+
         lyrics = fetch_song(title)
         if lyrics:
             paragraphs = lyrics.split('\n')
             for i in range(0, len(paragraphs), 4):
-                blank_slide_layout = prs.slide_layouts[6]
-                blank_slide = prs.slides.add_slide(blank_slide_layout)
-                blank_fill = blank_slide.background.fill
-                blank_fill.solid()
-                blank_fill.fore_color.rgb = RGBColor(255, 255, 255)
-
                 slide_layout = prs.slide_layouts[6]
                 slide = prs.slides.add_slide(slide_layout)
                 background = slide.background
                 fill = background.fill
                 fill.solid()
                 fill.fore_color.rgb = RGBColor(0, 0, 0)
-
                 text_box = slide.shapes.add_textbox(Inches(0.5), Inches(0.2), Inches(9), Inches(7))
                 tf = text_box.text_frame
                 tf.word_wrap = True
-
                 for line in paragraphs[i:i + 4]:
                     p = tf.add_paragraph()
                     p.text = line
@@ -119,6 +122,18 @@ def create_ppt(selected_songs):
                     p.font.size = Pt(48)
                     p.font.color.rgb = RGBColor(255, 255, 0)
                     p.alignment = PP_ALIGN.CENTER
+
+            # Add blank slide after each song
+            blank_slide = prs.slides.add_slide(blank_slide_layout)
+            blank_fill = blank_slide.background.fill
+            blank_fill.solid()
+            blank_fill.fore_color.rgb = RGBColor(255, 255, 255)
+
+    # Add the final blank slide
+    blank_slide = prs.slides.add_slide(blank_slide_layout)
+    blank_fill = blank_slide.background.fill
+    blank_fill.solid()
+    blank_fill.fore_color.rgb = RGBColor(255, 255, 255)
 
     prs.save('choir_ppt.pptx')
     return 'choir_ppt.pptx'
