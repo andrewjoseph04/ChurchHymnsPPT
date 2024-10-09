@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Choir Song Selector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121523;
+            color: #ecdece;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #03DAC5;
+            margin-bottom: 20px;
+        }
+        .container {
+            background-color: #181c2c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: fit-content;
+        }
+        .dropdown-container, .checkbox-container {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        label {
+            font-size: 18px;
+            color: #ecdece;
+            margin-right: 20px;
+            white-space: nowrap;
+            width: 150px;
+        }
+        select {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            background-color: #333333;
+            color: #ffffff;
+            border: 1px solid #03DAC5;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        button {
+            background-color: #80a6e6;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 25px;
+            align-self: center;
+        }
+        button:hover {
+            background-color: #6994e1;
+        }
+    </style>
+</head>
+<body>
+    <h1>Select Hymns and Prayers</h1>
+    <div class="container">
+        <form method="POST" action="/generate">
+            <div class="dropdown-container">
+                <label for="entranceHymn">Entrance Hymn</label>
+                <select id="entranceHymn" name="songs">
+                    <option value="Ave Maria">Ave Maria</option>
+                    <option value="Amazing Grace">Amazing Grace</option>
+                    <option value="Thank You Lord">Thank You Lord</option>
+                </select>
+            </div>
+            <br>
+
+            <div class="checkbox-container">
+                <label>Prayer:</label>
+
+                <input type="checkbox" id="confess" name="prayers" value="I Confess">
+                <label for="confess" style="margin-left: 10px;">I Confess</label>
+            </div>
+            <!-- Add more checkboxes as needed -->
+            <div class="dropdown-container">
+                <label for="holySpiritSong">Holy Spirit Song</label>
+                <select id="holySpiritSong" name="songs">
+                    <option value="Ave Maria">Ave Maria</option>
+                    <option value="Amazing Grace">Amazing Grace</option>
+                    <option value="Thank You Lord">Thank You Lord</option>
+                </select>
+            </div>
+            <div class="button-container">
+                <button type="submit">Generate PPT</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
